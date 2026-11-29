@@ -1,0 +1,1139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Personal Finance Advisor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>💰 AI Personal Finance Advisor</h1>
+        <p>Manage your money smartly!</p>
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>💵 Total Income</h3>
+            <h2 id="income">₹20,000</h2>
+        </div>
+
+        <div class="card">
+            <h3>💸 Total Expenses</h3>
+            <h2 id="expenses">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>💰 Balance</h3>
+            <h2 id="balance">₹20,000</h2>
+        </div>
+
+    </section>
+
+
+    <!-- DAY 26: EXPENSE SUMMARY CARDS -->
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>🏆 Highest Expense</h3>
+            <h2 id="highestExpense">₹0</h2>
+            <p id="highestExpenseName">No expenses yet</p>
+        </div>
+
+        <div class="card">
+            <h3>💚 Lowest Expense</h3>
+            <h2 id="lowestExpense">₹0</h2>
+            <p id="lowestExpenseName">No expenses yet</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Average Expense</h3>
+            <h2 id="averageExpense">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>🧾 Transactions</h3>
+            <h2 id="totalTransactions">0</h2>
+        </div>
+
+    </section>
+
+
+    <!-- ADD EXPENSE -->
+
+    <section class="form-section">
+
+        <h2>Add Expense</h2>
+
+        <form id="expenseForm">
+
+            <input type="hidden" id="editExpenseId">
+
+            <input type="text" id="expenseName" placeholder="Expense Name" required>
+
+            <input type="number" id="expenseAmount" placeholder="Amount" required>
+
+            <select id="expenseCategory" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="date" id="expenseDate" required>
+
+            <input type="text" id="expenseDescription" placeholder="Description">
+
+            <button type="submit" id="submitButton">
+                Add Expense
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- RECENT EXPENSES -->
+
+    <section class="expenses-section">
+
+        <h2>Recent Expenses</h2>
+
+        <div class="filters">
+
+            <input type="text" id="searchExpense" placeholder="Search expense...">
+
+            <select id="filterCategory">
+                <option value="">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Education">Education</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="date" id="filterDate">
+
+            <select id="sortExpenses">
+                <option value="">Default Order</option>
+                <option value="lowToHigh">Amount: Low to High</option>
+                <option value="highToLow">Amount: High to Low</option>
+                <option value="newest">Date: Newest First</option>
+                <option value="oldest">Date: Oldest First</option>
+            </select>
+
+            <button type="button" id="clearFilters">
+                Clear Filters
+            </button>
+
+        </div>
+
+        <p id="filterResult"></p>
+
+        <div id="expenseList"></div>
+
+    </section>
+
+
+    <!-- CATEGORY ANALYSIS -->
+
+    <section class="analysis-section">
+
+        <h2>Category Analysis</h2>
+
+        <div id="categoryAnalysis"></div>
+
+    </section>
+
+
+    <!-- EXPENSE CHART -->
+
+    <section class="chart-section">
+
+        <h2>Expense Chart</h2>
+
+        <canvas id="expenseChart"></canvas>
+
+    </section>
+
+
+    <!-- MONTHLY REPORT -->
+
+    <section class="monthly-section">
+
+        <h2>Monthly Report</h2>
+
+        <div id="monthlyReport"></div>
+
+    </section>
+
+
+    <!-- MONTHLY COMPARISON -->
+
+    <section class="comparison-section">
+
+        <h2>Monthly Comparison</h2>
+
+        <div id="monthlyComparison"></div>
+
+    </section>
+
+
+    <!-- MONTHLY CHART -->
+
+    <section class="monthly-chart-section">
+
+        <h2>Monthly Expense Chart</h2>
+
+        <canvas id="monthlyChart"></canvas>
+
+    </section>
+
+
+    <!-- SMART SUGGESTIONS -->
+
+    <section class="suggestions-section">
+
+        <h2>🤖 Smart Suggestions</h2>
+
+        <div id="suggestions"></div>
+
+    </section>
+
+
+    <!-- DAY 27: EXPENSE INSIGHTS -->
+
+    <section class="insights-section">
+
+        <h2>💡 Expense Insights</h2>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>📈 Biggest Spending Category</h3>
+                <h2 id="biggestCategory">-</h2>
+                <p id="biggestCategoryAmount">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>📉 Smallest Spending Category</h3>
+                <h2 id="smallestCategory">-</h2>
+                <p id="smallestCategoryAmount">₹0</p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>⚠️ Spending Alert</h3>
+            <p id="spendingAlert">No alerts yet.</p>
+        </div>
+
+        <div class="card">
+            <h3>💚 Savings Tip</h3>
+            <p id="savingsTip">
+                Add expenses to receive savings tips.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- DAY 28 AND DAY 29: BUDGET MANAGEMENT -->
+
+    <section class="budget-section">
+
+        <h2>💰 Monthly Budget Management</h2>
+
+        <div class="card">
+
+            <h3>Set Your Monthly Budget</h3>
+
+            <input type="number" id="monthlyBudget" placeholder="Enter monthly budget" min="1">
+
+            <button type="button" id="saveBudget">
+                Save Budget
+            </button>
+
+        </div>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>🎯 Monthly Budget</h3>
+                <h2 id="budgetAmount">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>💸 Budget Used</h3>
+                <h2 id="budgetUsed">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>💚 Remaining Budget</h3>
+                <h2 id="remainingBudget">₹0</h2>
+            </div>
+
+        </div>
+
+        <!-- DAY 29: BUDGET PROGRESS BAR -->
+
+        <div class="card budget-status-card">
+
+            <h3>📊 Budget Status</h3>
+
+            <p id="budgetWarning">
+                Set your monthly budget to begin.
+            </p>
+
+            <h3 id="budgetPercentage">0% Used</h3>
+
+            <div class="budget-progress-track">
+
+                <div id="budgetProgressFill" class="budget-progress-fill"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAY 31: MONTHLY BUDGET HISTORY -->
+
+    <section class="budget-history-section">
+
+        <h2>📅 Monthly Budget History</h2>
+
+        <p>View your previous monthly budgets and spending.</p>
+
+        <div class="card">
+            <div id="budgetHistory">
+                <p>Loading budget history...</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- DAY 32: MONTHLY BUDGET COMPARISON -->
+
+    <section class="budget-comparison-section">
+
+        <h2>📊 Monthly Budget Comparison</h2>
+
+        <p>
+            Compare your previous month and current month finances.
+        </p>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>📅 Previous Month Budget</h3>
+                <h2 id="previousMonthBudget">₹0</h2>
+                <p id="previousMonthLabel">Previous Month</p>
+            </div>
+
+            <div class="card">
+                <h3>📅 Current Month Budget</h3>
+                <h2 id="currentMonthBudget">₹0</h2>
+                <p id="currentMonthLabel">Current Month</p>
+            </div>
+
+            <div class="card">
+                <h3>💸 Previous Month Spending</h3>
+                <h2 id="previousMonthSpending">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>💸 Current Month Spending</h3>
+                <h2 id="currentMonthSpending">₹0</h2>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>📈 Spending Comparison</h3>
+
+            <p id="spendingComparison">
+                Your monthly spending comparison will appear here.
+            </p>
+
+            <h3>💚 Savings Comparison</h3>
+
+            <p id="savingsComparison">
+                Your monthly savings comparison will appear here.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAY 33: MONTHLY BUDGET COMPARISON CHART -->
+
+    <section class="budget-chart-section">
+
+        <h2>📊 Monthly Budget Comparison Chart</h2>
+
+        <p>
+            Compare your previous month's and current month's
+            budget and actual spending.
+        </p>
+
+        <div class="card">
+            <canvas id="budgetComparisonChart"></canvas>
+        </div>
+
+    </section>
+
+
+    <!-- DAY 34: MONTHLY FINANCIAL PERFORMANCE ANALYSIS -->
+
+    <section class="financial-performance-section">
+
+        <h2>🏆 Monthly Financial Performance</h2>
+
+        <p>
+            Understand your monthly savings and financial health.
+        </p>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>💚 Monthly Savings</h3>
+                <h2 id="monthlySavings">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>📊 Savings Percentage</h3>
+                <h2 id="savingsPercentage">0%</h2>
+            </div>
+
+            <div class="card">
+                <h3>🏆 Financial Performance</h3>
+                <h2 id="financialPerformance">-</h2>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>💡 Performance Message</h3>
+            <p id="performanceMessage">
+                Your financial performance will appear here.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- DAY 35: FINANCIAL HEALTH SCORE -->
+
+    <section class="financial-health-section">
+
+        <h2>💚 Financial Health Score</h2>
+
+        <p>
+            Understand how well you are managing your monthly budget.
+        </p>
+
+        <div class="card">
+
+            <h3>Your Financial Health Score</h3>
+
+            <h1 id="healthScore">0/100</h1>
+
+            <div class="health-progress-track">
+                <div id="healthProgressFill" class="health-progress-fill"></div>
+            </div>
+
+            <h3 id="healthLevel">Not Available</h3>
+
+            <p id="healthMessage">
+                Set your monthly budget to calculate your financial health score.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAY 37: AI FINANCIAL ADVISOR -->
+
+    <section class="ai-suggestions-section">
+
+        <h2>🤖 AI Financial Advisor</h2>
+
+        <p>
+            Get personalized financial suggestions
+            based on your income and expenses.
+        </p>
+
+        <div class="card">
+
+            <h3>Your Financial Advice</h3>
+
+            <button type="button" id="generateAIAdvice">
+                Generate Financial Advice
+            </button>
+
+            <div id="aiAdviceResult">
+                <p>Your financial suggestions will appear here.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAY 42: FINANCIAL GOAL PLANNER -->
+
+    <section class="goal-section">
+
+        <h2>🎯 Financial Goal Planner</h2>
+
+        <p>
+            Set your savings goals and track your progress.
+        </p>
+
+        <div class="card">
+
+            <h3>Set Your Savings Goal</h3>
+
+            <label for="goalName">Goal Name:</label>
+
+            <input type="text" id="goalName" placeholder="Example: Buy a Laptop">
+
+            <label for="goalAmount">Target Amount (₹):</label>
+
+            <input type="number" id="goalAmount" placeholder="Enter target amount" min="1">
+
+            <label for="savedAmount">Amount Already Saved (₹):</label>
+
+            <input type="number" id="savedAmount" placeholder="Enter saved amount" min="0">
+
+            <button type="button" id="saveGoal">
+                Save Financial Goal
+            </button>
+
+            <div id="goalResult">
+                <p>Your savings goal will appear here.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAY 43: SMART SAVINGS RECOMMENDATIONS -->
+
+    <section class="smart-savings-section">
+
+        <h2>💡 Smart Savings Recommendations</h2>
+
+        <p>
+            Get personalized recommendations to improve
+            your savings and manage your money better.
+        </p>
+
+        <div class="card">
+
+            <h3>📊 Your Savings Analysis</h3>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>💵 Monthly Income</h3>
+                    <h2 id="savingsIncome">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>💸 Monthly Expenses</h3>
+                    <h2 id="savingsExpenses">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>💚 Current Savings</h3>
+                    <h2 id="currentSavings">₹0</h2>
+                </div>
+
+            </div>
+
+            <h3>🎯 Recommended Savings Target</h3>
+            <h2 id="recommendedSavings">₹0</h2>
+
+            <h3>📈 Additional Savings Needed</h3>
+            <h2 id="additionalSavings">₹0</h2>
+
+            <div class="card">
+                <h3>💡 Personalized Savings Suggestions</h3>
+                <div id="savingsRecommendations">
+                    <p>Your savings recommendations will appear here.</p>
+                </div>
+            </div>
+
+            <button type="button" id="generateSavingsRecommendations">
+                Generate Savings Recommendations
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAY 44: EXPENSE REDUCTION PLANNER -->
+
+    <section class="expense-reduction-section">
+
+        <h2>📉 Expense Reduction Planner</h2>
+
+        <p>
+            Identify high-spending categories and discover
+            opportunities to reduce your expenses.
+        </p>
+
+        <div class="card">
+
+            <h3>📊 Monthly Expense Analysis</h3>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Total Monthly Expenses</h3>
+                    <h2 id="reductionTotalExpenses">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Highest Spending Category</h3>
+                    <h2 id="reductionHighestCategory">-</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Potential Monthly Savings</h3>
+                    <h2 id="potentialSavings">₹0</h2>
+                </div>
+
+            </div>
+
+            <h3>💡 Your Expense Reduction Plan</h3>
+
+            <div id="expenseReductionSuggestions">
+                <p>
+                    Click the button to generate your expense
+                    reduction plan.
+                </p>
+            </div>
+
+            <button type="button" id="generateReductionPlan">
+                Generate Reduction Plan
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAY 45: MONTHLY EXPENSE FORECAST -->
+
+    <section class="expense-forecast-section">
+
+        <h2>📈 Monthly Expense Forecast</h2>
+
+        <p>
+            Predict your monthly spending based on your current expenses.
+        </p>
+
+        <div class="card">
+
+            <h3>📊 Expense Forecast Analysis</h3>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Current Expenses</h3>
+                    <h2 id="forecastCurrentExpenses">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Average Daily Spending</h3>
+                    <h2 id="averageDailySpending">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Predicted Monthly Expenses</h3>
+                    <h2 id="predictedMonthlyExpenses">₹0</h2>
+                </div>
+
+            </div>
+
+            <h3>💰 Budget Forecast</h3>
+
+            <div id="forecastBudgetMessage">
+                Your budget forecast will appear here.
+            </div>
+
+            <button type="button" id="generateExpenseForecast">
+                Generate Expense Forecast
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAY 46: FINANCIAL RISK ANALYSIS -->
+
+    <section class="financial-risk-section">
+
+        <h2>⚠️ Financial Risk Analysis</h2>
+
+        <p>
+            Understand your financial risks and improve your money management.
+        </p>
+
+        <div class="card">
+
+            <h3>📊 Financial Risk Overview</h3>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>💵 Monthly Income</h3>
+                    <h2 id="riskIncome">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>💸 Monthly Expenses</h3>
+                    <h2 id="riskExpenses">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>📈 Spending Percentage</h3>
+                    <h2 id="riskSpendingPercentage">0%</h2>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <h3>🚦 Financial Risk Level</h3>
+                <h2 id="financialRiskLevel">Not Available</h2>
+                <p id="financialRiskMessage">
+                    Click the button to analyze your financial risk.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💡 Risk Reduction Suggestions</h3>
+                <div id="riskSuggestions">
+                    Your financial suggestions will appear here.
+                </div>
+            </div>
+
+            <button type="button" id="analyzeFinancialRisk">
+                Analyze Financial Risk
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ====================================== -->
+    <!-- DAY 47: EMERGENCY FUND PLANNER -->
+    <!-- ====================================== -->
+
+    <section class="emergency-fund-section">
+
+        <h2>🏦 Emergency Fund Planner</h2>
+
+        <p>
+            Plan your emergency savings and prepare for unexpected expenses.
+        </p>
+
+        <div class="card">
+
+            <h3>🎯 Set Your Emergency Fund Goal</h3>
+
+            <label for="monthlyEssentialExpenses">
+                Monthly Essential Expenses (₹):
+            </label>
+
+            <input
+                type="number"
+                id="monthlyEssentialExpenses"
+                placeholder="Enter monthly essential expenses"
+                min="1"
+            >
+
+            <label for="emergencyMonths">
+                Emergency Fund Duration:
+            </label>
+
+            <select id="emergencyMonths">
+
+                <option value="3">3 Months</option>
+                <option value="6" selected>6 Months</option>
+                <option value="9">9 Months</option>
+                <option value="12">12 Months</option>
+
+            </select>
+
+            <label for="currentEmergencySavings">
+                Current Emergency Savings (₹):
+            </label>
+
+            <input
+                type="number"
+                id="currentEmergencySavings"
+                placeholder="Enter current savings"
+                min="0"
+            >
+
+            <label for="monthlyEmergencyContribution">
+                Monthly Savings Contribution (₹):
+            </label>
+
+            <input
+                type="number"
+                id="monthlyEmergencyContribution"
+                placeholder="Enter monthly contribution"
+                min="0"
+            >
+
+            <button type="button" id="calculateEmergencyFund">
+                Calculate Emergency Fund
+            </button>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>🎯 Recommended Fund</h3>
+                    <h2 id="recommendedEmergencyFund">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>💚 Current Savings</h3>
+                    <h2 id="displayEmergencySavings">₹0</h2>
+                </div>
+
+                <div class="card">
+                    <h3>📈 Remaining Amount</h3>
+                    <h2 id="remainingEmergencyFund">₹0</h2>
+                </div>
+
+            </div>
+
+            <h3>📊 Emergency Fund Progress</h3>
+
+            <h2 id="emergencyFundPercentage">0%</h2>
+
+            <div id="emergencyFundMessage">
+                Your emergency fund analysis will appear here.
+            </div>
+
+            <h3>⏳ Estimated Completion Time</h3>
+
+            <h2 id="emergencyFundMonths">0 Months</h2>
+
+            <div id="emergencyFundSuggestions">
+                Your savings suggestions will appear here.
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- ====================================== -->
+<!-- DAY 48: FINANCIAL GOAL ACHIEVEMENT TRACKER -->
+<!-- ====================================== -->
+
+<section class="goal-tracker-section">
+
+    <h2>🏆 Financial Goal Achievement Tracker</h2>
+
+    <p>
+        Track multiple savings goals and monitor your financial progress.
+    </p>
+
+    <div class="card">
+
+        <h3>🎯 Add a New Financial Goal</h3>
+
+        <label for="trackerGoalName">Goal Name:</label>
+
+        <input
+            type="text"
+            id="trackerGoalName"
+            placeholder="Example: Buy a Bike"
+        >
+
+        <label for="trackerGoalAmount">Target Amount (₹):</label>
+
+        <input
+            type="number"
+            id="trackerGoalAmount"
+            placeholder="Enter target amount"
+            min="1"
+        >
+
+        <label for="trackerSavedAmount">Already Saved (₹):</label>
+
+        <input
+            type="number"
+            id="trackerSavedAmount"
+            placeholder="Enter saved amount"
+            min="0"
+        >
+
+        <button type="button" id="addTrackerGoal">
+            Add Financial Goal
+        </button>
+
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>🎯 Total Goals</h3>
+            <h2 id="totalTrackerGoals">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>✅ Completed Goals</h3>
+            <h2 id="completedTrackerGoals">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>📈 Overall Progress</h3>
+            <h2 id="overallGoalProgress">0%</h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>📊 Your Financial Goals</h3>
+
+        <div id="financialGoalsList">
+            <p>No financial goals added yet.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- DAY 49: SMART FINANCIAL GOAL RECOMMENDATIONS -->
+<!-- ====================================== -->
+
+<section class="smart-goal-section">
+
+    <h2>🤖 Smart Financial Goal Recommendations</h2>
+
+    <p>
+        Get personalized recommendations to achieve your financial goals faster.
+    </p>
+
+    <div class="card">
+
+        <h3>📊 Goal Recommendation Analysis</h3>
+
+        <button type="button" id="generateGoalRecommendations">
+            Generate Goal Recommendations
+        </button>
+
+        <div id="goalRecommendations">
+            <p>
+                Click the button to receive your financial goal recommendations.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- DAY 50: FINANCIAL REPORT GENERATOR -->
+<!-- ====================================== -->
+
+<section class="financial-report-section">
+
+    <h2>📄 Financial Report Generator</h2>
+
+    <p>
+        Generate and download your personal financial expense report.
+    </p>
+
+    <div class="card">
+
+        <h3>📊 Expense Report</h3>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Transactions</h3>
+                <h2 id="reportTotalTransactions">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 id="reportTotalExpenses">₹0</h2>
+            </div>
+
+        </div>
+
+        <button type="button" id="generateFinancialReport">
+            Generate Financial Report
+        </button>
+
+        <button type="button" id="downloadFinancialReport">
+            ⬇️ Download CSV Report
+        </button>
+
+        <div id="financialReportMessage">
+            Your financial report will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- DAY 51: FINANCIAL DASHBOARD EXPORT -->
+<!-- ====================================== -->
+
+<section class="dashboard-export-section">
+
+    <h2>📊 Financial Dashboard Export</h2>
+
+    <p>
+        Download a complete summary of your financial performance.
+    </p>
+
+    <div class="card">
+
+        <h3>💰 Financial Summary</h3>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Monthly Income</h3>
+                <h2 id="exportIncome">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Monthly Expenses</h3>
+                <h2 id="exportExpenses">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Remaining Balance</h3>
+                <h2 id="exportBalance">₹0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Savings Percentage</h3>
+                <h2 id="exportSavingsPercentage">0%</h2>
+            </div>
+
+        </div>
+
+        <button type="button" id="generateDashboardExport">
+            Generate Financial Summary
+        </button>
+
+        <button type="button" id="downloadDashboardExport">
+            ⬇️ Download Summary CSV
+        </button>
+
+        <div id="dashboardExportMessage">
+            Your financial summary will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- DAY 52: FINANCIAL DATA BACKUP & RESTORE -->
+<!-- ====================================== -->
+
+<section class="backup-restore-section">
+
+    <h2>💾 Financial Data Backup & Restore</h2>
+
+    <p>
+        Protect your financial records by downloading and restoring backups.
+    </p>
+
+    <div class="card">
+
+        <h3>📥 Create Financial Backup</h3>
+
+        <p>
+            Download your expense records as a JSON backup file.
+        </p>
+
+        <button type="button" id="createFinancialBackup">
+            Download Financial Backup
+        </button>
+
+        <div id="backupMessage">
+            Your backup status will appear here.
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>📤 Restore Financial Backup</h3>
+
+        <p>
+            Select a previously downloaded JSON backup file.
+        </p>
+
+        <input
+            type="file"
+            id="restoreBackupFile"
+            accept=".json,application/json"
+        >
+
+        <button type="button" id="restoreFinancialBackup">
+            Restore Financial Data
+        </button>
+
+        <div id="restoreMessage">
+            Your restore status will appear here.
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
